@@ -2,8 +2,8 @@
 
 > Fecha: 2026-11-26 (**rev. 2 — re-baseline**; 2026-11-27: A3 completa — gobernador —, A4 — aprobaciones +
 > parada de emergencia — y A5 — task engine + eventos/outbox + scheduler/recovery) · Autor: agente
-> de sistemas (TRAE) · Alcance: `F:\TRABAJO\TO WORK ON QUICK\TRABAJO EXTRA\AINA` →
-> `F:\TRABAJO\TO WORK ON QUICK\TRABAJO EXTRA\BRAHMA`
+> de sistemas (TRAE) · Alcance: `F:\TRABAJO\10-ECOSISTEMA\TO WORK ON QUICK\TRABAJO EXTRA\AINA` →
+> `F:\TRABAJO\10-ECOSISTEMA\TO WORK ON QUICK\TRABAJO EXTRA\BRAHMA`
 > **Nota de revisión:** la **rev. 1** de este documento apuntaba a la ruta antigua `F:\TRABAJO\NEW AI`.
 > El proyecto AINA se ha **movido** a `TO WORK ON QUICK\TRABAJO EXTRA\AINA\` y **ha evolucionado**
 > (NAIRA-CORE: gobernador de capacidades, scheduler/cuotas, recuperación de tareas, migración 0010;
@@ -488,7 +488,7 @@ Dependencias: A3→A4→A5 (política precede a aprobación y a dispatch); A6 tr
 > `REGISTRO_SESIONES_Y_TAREAS.md`; (6) sincronizado a la copia canónica WSL.
 
 1. **Ubicación de AINA**: el proyecto se movió de `F:\TRABAJO\NEW AI` a
-   `F:\TRABAJO\TO WORK ON QUICK\TRABAJO EXTRA\AINA`. **Decisión:** es la ruta canónica de aquí en
+   `F:\TRABAJO\10-ECOSISTEMA\TO WORK ON QUICK\TRABAJO EXTRA\AINA`. **Decisión:** es la ruta canónica de aquí en
    adelante; rev. 1 quedaba obsoleta. *(Confirmado por re-baseline 2026-11-26.)*
 2. **Alinear A3 con el gobernador de capacidades** (nuevo en NAIRA-CORE CORE-044/045): **Resuelto**
    (2026-11-27) — se amplió A3 con `ConstraintViolation` (×6), `CapabilityEntry`, `CapabilityCatalog`,
@@ -518,7 +518,7 @@ Estado real de los artefactos (a 2026-11-27):
 | `brahma-os/base/hwprofile/` (detección HW) | L0 | ⬜ propuesto (fase A2) |
 | `interface/web` pantallas aprobaciones/stop | L5 | ⬜ propuesto (fase A6) |
 
-**Registro:** este estudio se anota en `F:\TRABAJO\REGISTRO_SESIONES_Y_TAREAS.md` (§3/§5) como turno
+**Registro:** este estudio se anota en `F:\TRABAJO\00-GOBERNANZA\REGISTRO_SESIONES_Y_TAREAS.md` (§3/§5) como turno
 2026-11-26 (rev. 2: re-baseline). El cierre de A3 (gobernador de capacidades), de A4 (aprobaciones +
 parada de emergencia) y de A5 (task engine + eventos/outbox + scheduler/recovery, con tablas + Alembic +
 `SqlTaskStore` + binding por modo/tool) se registran en el turno 2026-11-27.
@@ -552,7 +552,7 @@ Cambios detectados al re-basar contra el estado actual de AINA:
 
 | # | Elemento | Rev. 1 (obsoleto) | Rev. 2 (actual) |
 |---|---|---|---|
-| 1 | **Ruta de AINA** | `F:\TRABAJO\NEW AI` | `F:\TRABAJO\TO WORK ON QUICK\TRABAJO EXTRA\AINA` |
+| 1 | **Ruta de AINA** | `F:\TRABAJO\NEW AI` | `F:\TRABAJO\10-ECOSISTEMA\TO WORK ON QUICK\TRABAJO EXTRA\AINA` |
 | 2 | **NAIRA-CORE: gobernador** | no mencionado | **Nuevo**: `policy/capabilities.py` (`CapabilityCatalog`, `CapabilityGovernor`, `AutonomyProfileDefinition.narrows()`, `ConstraintViolation` ×6) |
 | 3 | **NAIRA-CORE: scheduler** | "no hay scheduler/worker de fondo" | **CORE-034**: `TaskScheduler` (concurrencia, cuotas, deadlines, métricas), *deshabilitado por defecto* |
 | 4 | **NAIRA-CORE: recuperación** | no mencionado | **CORE-033**: `RecoveryEngine` fail-closed para tareas no idempotentes |
