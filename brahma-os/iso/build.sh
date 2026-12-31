@@ -127,21 +127,38 @@ if [[ $APPLY -eq 1 ]]; then
 
   case "$PROFILE" in
     pc)
-      echo "==> [1/3] Materializando listas de paquetes (fuente única)"
+      echo "==> [1/3] Validando toolchain y listas de paquetes"
+      command -v lb >/dev/null 2>&1 || { echo "ERROR: live-build (lb) no está instalado." >&2; exit 1; }
+      for list in base.list desktop-pc.list services.list; do
+        if [[ ! -s "$PKG_DIR/$list" ]]; then
+          echo "ERROR: falta la lista de paquetes o está vacía: $PKG_DIR/$list" >&2
+          exit 1
+        fi
+      done
+      [[ -x "$LB_DIR/auto/config" || -f "$LB_DIR/auto/config" ]] || { echo "ERROR: falta $LB_DIR/auto/config" >&2; exit 1; }
+      [[ -x "$LB_DIR/auto/build" || -f "$LB_DIR/auto/build" ]] || { echo "ERROR: falta $LB_DIR/auto/build" >&2; exit 1; }
+
+      echo "==> [2/4] Materializando listas de paquetes (fuente única)"
       mkdir -p "$LB_DIR/config/package-lists"
       cp "$PKG_DIR/base.list"        "$LB_DIR/config/package-lists/brahma-base.list.chroot"
       cp "$PKG_DIR/desktop-pc.list"  "$LB_DIR/config/package-lists/brahma-desktop.list.chroot"
       cp "$PKG_DIR/services.list"    "$LB_DIR/config/package-lists/brahma-services.list.chroot"
 
-      echo "==> [2/3] lb config"
+      BUILD_START="$(date +%s)"
+      echo "==> [3/4] lb config"
       ( cd "$LB_DIR" && bash auto/config )
 
-      echo "==> [3/3] lb build"
+      echo "==> [4/4] lb build"
       ( cd "$LB_DIR" && bash auto/build )
 
+      mapfile -t BUILT_ISOS < <(find "$LB_DIR" -maxdepth 1 -type f -name '*.iso' -size +0c -newermt "@$BUILD_START" -print)
+      if [[ ${#BUILT_ISOS[@]} -eq 0 ]]; then
+        echo "ERROR: live-build terminó sin generar una ISO nueva y no vacía." >&2
+        exit 1
+      fi
       echo
-      echo "==> Build completado. Artefacto(s):"
-      ls -lh "$LB_DIR"/*.iso 2>/dev/null || echo "  (no se encontró ningún .iso)"
+      echo "==> Build completado. Artefacto(s) verificados:"
+      ls -lh "${BUILT_ISOS[@]}"
       ;;
     *)
       echo "ERROR: perfil '$PROFILE' sin build automatizado (por ahora solo PC x86_64)." >&2
