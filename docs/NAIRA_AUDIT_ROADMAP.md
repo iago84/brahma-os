@@ -5,8 +5,8 @@ Fecha: 2026-12-31. Rama: audit/2026-12-31-roadmap.
 Es la dirección preferente para una distribución Linux con IA local, reversible y con consentimiento explícito. Existe plan de perfiles PC/ARM, pipeline live-build y BRAHMA CORE, pero no se ha observado ninguna ejecución de Actions. En el árbol actual sí aparecen base.list, desktop-pc.list y services.list; su contenido y compatibilidad deben verificarse antes de dar por resuelto el build.
 
 ## Checklist P0 — ISO y base
-- [ ] Verificar contenido y coherencia de las listas de paquetes.
-- [ ] Ejecutar build ISO en runner limpio y conservar logs completos.
+- [x] Confirmar que existen las listas base.list, desktop-pc.list y services.list; su contenido aún requiere validación de paquetes.
+- [ ] Ejecutar build ISO en runner limpio y conservar logs completos (workflow es manual/tag; aún sin ejecución verificada).
 - [ ] Arrancar ISO en VM UEFI y BIOS si se declara soporte.
 - [ ] Probar instalación, primer arranque, red, audio, GPU y actualización.
 - [ ] Publicar SHA256, SBOM, versión y artefactos reproducibles.
